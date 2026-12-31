@@ -6,3 +6,4 @@ fp-info-cache
 _autosave-*
 *.lck
 *.kicad_*-bak
+.DS_Store
