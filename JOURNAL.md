@@ -40,3 +40,26 @@ I then added 4.7k resistor pull ups to the i2c pins as it is necessary to do so,
 I spent 10 minutes on the kicad and repo setup, 20 minutes on part research, 90 minutes on schematic work, and 30 minutes writing up this devlog.
 
 ---
+
+**Devlog 02:** finishing the schematics\
+*Jan 1, 1 hour*
+
+I finished all the remaining things i had to do for the schematic design. I did small stuff like connect i2c and irq pins. i also found out that at first i had just done notes instead of net labels, so i fixed that. i also set the last two addresses on u3 and u6, sda0 and sda1 on the ADDR pins. I then wired up the rest of the pins on the controller ics, each chip got 3v3, 2 0.1uF caps for voltage stabilization, and a 75k resistor on REXT, totalling 12 capacitors and 6 resistors. I also connected the power pins to the pico. I also added an encoder, which will serve as a volume knob, because i love having that on a keyboard. This is why there are only 66 keys, instead of the regular 67 keys on a 65% keyboard. The encoder connects to gpio13 and 14, and the built in switch (for muting) connects to 15. I then set no connect flags for all of the remaining unused pins everywhere. Lastly, i ran erc, which only showed one error which was ignorable, the pico's gnd and agnd pins were both connected to gnd, which is fine, but kicad was treating it as two different power outputs. Here are some images, firstly the finished controller ic connections:
+
+<img width="520" height="446" alt="image" src="https://github.com/user-attachments/assets/8a756049-516f-430a-9aa6-73b05b960c9d" />
+
+then, the encoder, i2c, and pico, where you can see the no connect flags, net labels, and encoder connections:
+
+<img width="903" height="770" alt="image" src="https://github.com/user-attachments/assets/b063413b-91fe-42f4-814b-c34e64e046fb" />
+
+I also encountered some problems and design decisions along the way. at first, i thought the encoder needed all 3 pins to gpio, but the middle pin is actually a common pin, which should be connected to ground. I also moved the encoder, it strted on gpio16-19, but i moved it to 13-15, because the pico is going on the back, which mirrors its pins, so those end up closer to the encoder in the top right.
+
+Some design decisions, and what i think im going to do for the keyboard: i want this to be thin, thats the whole point of using the capacative touchpads. So, the only thing that will be on the front of the pcb is the pads, which arent physical components, just copper of the pcb. Everything else will be on the back of the pcb. Which is great, because then i dont have to worry about double sided assembly. All of the components i will be using are surface mount, which is good for two reasons: thinness, and so that no pins poke through the board into the touch pads. However, a requirement is to use a pico module, not any sort of embedded microcontrollers. Which i dislike as a rule, but whatever. I actually found a way to not have to through hole solder the pico module, because, you see how the pads of the pico module itself extend to the end of the board?:
+
+<img width="1280" height="1280" alt="image" src="https://github.com/user-attachments/assets/e3d8c9c5-878b-407c-91b4-70497a29fabb" />
+
+i learned this today actually, the purpose of that is so that you can SMD solder the pico module flat onto a pcb, without having pins between it. Now, there will be no through hole components!
+
+40 minutes spent designing, 10 minutes spent researching, 10 minutes spent writing the devlog
+
+---
